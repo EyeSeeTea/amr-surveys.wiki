@@ -41,13 +41,32 @@ Arnau has context on this. Please contact him if any issues around this area tha
 There are many survey rules - which are customised app specific logic that have been handled. They are a niche scenario and applicable only to certain surveys in certain cases. They are related to Antibiotic Black listing, AST Guidelines, hiding specific sections/field only in specific instances of surveys. All of these configuration details are stored in datastore. 
 Please contact Miquel for details on custom survey rules - the conditions are complex but the code is fairly simple.
 
+#PPS
+There are 5 forms corresponding to PPS where each form is the child of the previous : 
+* Parent :  PPSSurveyForm 
+* PPSCountryQuestionnaire
+* PPSHospitalForm
+* PPSWardRegister
+* PPSPatientRegister - This is the only form that is fetched and displayed in a paginated manner. This is the only survey that has search functionality.
+
+* When listing each child should be filtered by its parent
+* The topmost parent is saved at saved at Global level.
+* Country Surveys are stored at country level. The country is chosen in the UI by the user.
+* Hospital Surveys are stored at hospital level - 6,7,8. The hospital is chosen in the UI by the user.
+* Ward Surveys and Patient Surveys are stored at parents hospital level - 6,7,8.
 
 
- 
+# Prevalence
+There are 5 forms corresponding to PPS where each form is the child of the previous : 
+* Parent :  PrevalenceSurveyForm 
+* PrevalenceFacilityLevelForm
+* PrevalenceCaseReportForm
+* PrevalenceSampleShipTrackForm, PrevalenceCentralRefLabForm, PrevalencePathogenIsolatesLog, PrevalencePathogenIsolatesLog, PrevalenceSupranationalRefLabForm, PrevalenceD28FollowUp, PrevalenceDischarge, PrevalenceCohortEnrolment
+
+* When listing each child should be filtered by its parent
+* The topmost parent is saved at saved at country level. The country is chosen in the UI by the user.
+* Facility Surveys are stored at hospital level - 6,7,8. The hospital is chosen in the UI by the user.
+* All other surveys are stored at parents hospital level - 6,7,8.
 
 
 
-# PPS
-
-
-Prevalence
