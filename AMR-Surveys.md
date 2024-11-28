@@ -70,10 +70,11 @@ There are 5 forms corresponding to PPS where each form is the child of the previ
 * Only PrevalenceCaseReportForm has multiple children, and so the child count logic is different for it. This code is a little convoluted and needs to be improved. 
 
 ## Notes
-* Each child survey has a data element/TEA with its parents id. This is how the parent-child relationships are saved. the code automatically populates this field and it is disabled so that suer cannot change it. 
+* Each child survey has a data element/TEA with its parent's(and root parent's, if applicable) id. This is how the parent-child relationships are saved. the code automatically populates this field and it is disabled so that suer cannot change it. 
 
 ## To Do:
 * Contexts are not saved to browser local storage, so reloads behave weirdly (not filtered).
+* Child count logic needs to be improved.
 
 
 
