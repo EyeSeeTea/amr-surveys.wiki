@@ -70,7 +70,9 @@ There are 5 forms corresponding to PPS where each form is the child of the previ
 * Only PrevalenceCaseReportForm has multiple children, and so the child count logic is different for it. This code is a little convoluted and needs to be improved. 
 
 ## Notes
-* Each child survey has a data element/TEA with its parent's(and root parent's, if applicable) id. This is how the parent-child relationships are saved. the code automatically populates this field and it is disabled so that suer cannot change it. 
+* Each child survey has a data element/TEA with its parent's(and root parent's, if applicable) id. This is how the parent-child relationships are saved. the code automatically populates this field and it is disabled so that user cannot change it. 
+* Recently PPSPatientRegister was changed from event program to tracker program with repeatable stages. 
+* Sort order - the metadata endpoint of DHIS returns the data elements/TEAs in sorted order in only one of the objects in the response. https://github.com/EyeSeeTea/amr-surveys/blob/41bdbc087dd217fe2200a97a702c46a1f4c77df8/src/data/repositories/SurveyFormD2Repository.ts#L62
 
 ## To Do:
 * Contexts are not saved to browser local storage, so reloads behave weirdly (not filtered).
