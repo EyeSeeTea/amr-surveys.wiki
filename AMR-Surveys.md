@@ -69,6 +69,182 @@ There are 5 forms corresponding to PPS where each form is the child of the previ
 * All other surveys are stored at parents hospital level - 6,7,8.
 * Only PrevalenceCaseReportForm has multiple children, and so the child count logic is different for it. This code is a little convoluted and needs to be improved. 
 
+## Access/Permissions
+* User needs to have AMR Surveys PPS data capture, AMR Surveys PPS admin or AMR Surveys PPS data visualizer user groups assigned to be able to see PPS module in menu
+* User needs to have AMR Surveys Prevalence data capture, AMR Surveys Prevalence admin or AMR Surveys Prevalence data visualizer user groups assigned to be able to see Prevalence module in menu
+* The following key needs to be adde din datastore under amr-surveys/modules 
+`[`
+  `{`
+    `"color": "#A6228F",`
+    `"id": "QaxWuRg4XAL",`
+    `"name": "PPS",`
+    `"surveyPrograms": [`
+      `{`
+        `"id": "OGOw5Kt3ytv",`
+        `"name": "PPS Survey Form"`
+      `},`
+      `{`
+        `"id": "mesnCzaLc7u",`
+        `"name": "PPS Hospital form"`
+      `}`
+    `],`
+    `"userGroups": {`
+      `"adminAccess": [`
+        `{`
+          `"id": "vnvKgXEe9pp",`
+          `"name": "AMR Surveys PPS admin"`
+        `}`
+      `],`
+      `"captureAccess": [`
+        `{`
+          `"id": "xRM5fExpVYi",`
+          `"name": "AMR Surveys PPS data capture"`
+        `}`
+      `],`
+      `"readAccess": [`
+        `{`
+          `"id": "BwXHH1ztfgC",`
+          `"name": "AMR Surveys PPS data visualizer"`
+        `}`
+      `]`
+    `}`
+  `},`
+  `{`
+    `"color": "#E23A75",`
+    `"id": "cBqBNvIJTlX",`
+    `"name": "Prevalence",`
+    `"rulesBySurvey": [`
+      `{`
+        `"antibioticBlacklist": [],`
+        `"surveyId": "vWlHK0wztio",`
+        `"surveyRules": [`
+          `{`
+            `"formId": "i0msBbbQxYC",`
+            `"rules": [`
+              `{`
+                `"id": "1",`
+                `"toHide": [`
+                  `"ejxmpzsueTU",`
+                  `"VeTDndFzqSB",`
+                  `"qw8D5sPqKnK"`
+                `],`
+                `"type": "HIDEFIELD"`
+              `},`
+              `{`
+                `"id": "2",`
+                `"toHide": [`
+                  `"RuXpKHskNka",`
+                  `"djIwSG3MKJz",`
+                  `"GZ0dVejwiiP"`
+                `],`
+                `"type": "HIDESECTION"`
+              `}`
+            `]`
+          `},`
+          `{`
+            `"formId": "ew0mOwKdcJp",`
+            `"rules": [`
+              `{`
+                `"id": "3",`
+                `"toHide": [`
+                  `"qwUD37bhSGZ",`
+                  `"SOEHH3TzyMs"`
+                `],`
+                `"type": "HIDESTAGE"`
+              `},`
+              `{`
+                `"id": "4",`
+                `"toHide": [`
+                  `"Wv5cTMAba6e",`
+                  `"mUaaSzbeMmj"`
+                `],`
+                `"type": "HIDEFIELD"`
+              `},`
+              `{`
+                `"id": "5",`
+                `"toHide": [`
+                  `"EaPizdqwECL",`
+                  `"v59Ye9LlulQ",`
+                  `"jsBDDtQmBiZ",`
+                  `"Qnv5BYgUiZ7",`
+                  `"JDlWgblqbSh",`
+                  `"DBf9XeIygSz",`
+                  `"sgiD9uQ0rwD",`
+                  `"kk8Neer6O90",`
+                  `"GzVZWEZpnrh",`
+                  `"Qhzjw1AvUHv"`
+                `],`
+                `"type": "HIDESECTION"`
+              `}`
+            `]`
+          `},`
+          `{`
+            `"formId": "aaAzYmn5vBG",`
+            `"rules": [`
+              `{`
+                `"id": "6",`
+                `"toHide": [`
+                  `"OmY18xCWVQ0",`
+                  `"KsC8VdQK3I7"`
+                `],`
+                `"type": "HIDEFIELD"`
+              `},`
+              `{`
+                `"id": "7",`
+                `"toHide": [`
+                  `"ios12ANWOTk",`
+                  `"ykKQgSuhT4M"`
+                `],`
+                `"type": "HIDESTAGE"`
+              `}`
+            `]`
+          `},`
+          `{`
+            `"formId": "e4Yp0x3cgZF",`
+            `"rules": [`
+              `{`
+                `"id": "8",`
+                `"toHide": [`
+                  `"qsk1IJuLVZz"`
+                `],`
+                `"type": "HIDESTAGE"`
+              `}`
+            `]`
+          `}`
+        `]`
+      `}`
+    `],`
+    `"surveyPrograms": [`
+      `{`
+        `"id": "WcSw803XiUk",`
+        `"name": "Survey form"`
+      `}`
+    `],`
+    `"userGroups": {`
+      `"adminAccess": [`
+        `{`
+          `"id": "p9FsjQ18CX6",`
+          `"name": "AMR Surveys Prevalence admin"`
+        `}`
+      `],`
+      `"captureAccess": [`
+        `{`
+          `"id": "mEiddV7XYz5",`
+          `"name": "AMR Surveys Prevalence data capture"`
+        `}`
+      `],`
+      `"readAccess": [`
+        `{`
+          `"id": "UVrRpSXkVfH",`
+          `"name": "AMR Surveys Prevalence data visualizer"`
+        `}`
+      `]`
+    `}`
+  `}`
+`]`
+* All programs should have appropriate user groups access and org unit access for user to be able to list and create surveys in app: 
+<img width="1728" alt="Screenshot 2024-11-29 at 4 09 17 PM" src="https://github.com/user-attachments/assets/cc1b13c0-f0f1-4f3d-98bc-c4be41e3df77">
+
 ## Notes
 * Each child survey has a data element/TEA with its parent's(and root parent's, if applicable) id. This is how the parent-child relationships are saved. the code automatically populates this field and it is disabled so that user cannot change it. 
 * Recently PPSPatientRegister was changed from event program to tracker program with repeatable stages. 
