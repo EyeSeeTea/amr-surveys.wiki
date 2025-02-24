@@ -10,19 +10,19 @@ The hook starts by checking if the browser is online using `navigator.onLine` an
 
 In the `vite.config.ts` file, we add configurations to enhance the web application with offline capabilities and caching strategies. For more details, refer to the [Vite PWA documentation](https://vite-pwa-org.netlify.app/). The configurations are passed to the Vite PWA plugin and include three main sections:
 
-### 1. Service Worker Registration
+### Service Worker Registration
 This setting configures the service worker to automatically update in the background. When a new service worker is available, it will be installed and activated without requiring a manual refresh from the user.
 ```
 registerType: "autoUpdate"
 ```
 
-### 2. Asset Inclusion
+### Asset Inclusion
 This specifies additional assets to be precached by the service worker. These files which include the favicon, apple-touch-icon and robots.txt are neccessary for PWA functionality and offline support.
 ```
 includeAssets: ["favicon.ico"] 
 ```
 
-### 3. Workbox Caching Strategies
+### Workbox Caching Strategies
 The `workbox` object contains settings that control the caching behavior of the service worker using Workbox.
 
 - `maximumFileSizeToCacheInBytes`
