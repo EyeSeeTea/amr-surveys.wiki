@@ -2,13 +2,15 @@
 
 To detect whether the user's browser is connected to the internet, we make use of a custom React hook - `useOnlineStatus`. This hook tracks the online status of the user's browser and returns a boolean value indicating whether the browser is currently online or offline.
 
-The hook starts by checking if the browser is online using `navigator.onLine` and sets a state variable `isOnline` to true or false based on that. It then listens for changes in the internet connection:
+![Offline Status Indicator](./images/networkStatus.gif)
+
+The hook which can be found [here](https://github.com/EyeSeeTea/amr-surveys/blob/development/src/webapp/hooks/useOnlineStatus.ts), starts by checking if the browser is online using `navigator.onLine` and sets a state variable `isOnline` to true or false based on that. It then listens for changes in the internet connection:
 - When the browser connects to the internet, it updates `isOnline` to true.
 - When the browser loses the internet connection, it updates `isOnline` to false.
 
 ## Vite PWA Configuration
 
-In the `vite.config.ts` file, we add configurations to enhance the web application with offline capabilities and caching strategies. For more details, refer to the [Vite PWA documentation](https://vite-pwa-org.netlify.app/). The configurations are passed to the Vite PWA plugin and include three main sections:
+In the `vite.config.ts` file [here](https://github.com/EyeSeeTea/amr-surveys/blob/24aaf76c8677fecbcb1d436f2431b3c59fba22c2/vite.config.ts#L25), we add configurations to enhance the web application with offline capabilities and caching strategies. For more details, refer to the [Vite PWA documentation](https://vite-pwa-org.netlify.app/). The configurations are passed to the Vite PWA plugin and include three main sections:
 
 ### Service Worker Registration
 This setting configures the service worker to automatically update in the background. When a new service worker is available, it will be installed and activated without requiring a manual refresh from the user.
@@ -43,7 +45,10 @@ This defines caching strategies for different types of requests. In AMR Surveys,
     This strategy targets static assets like JavaScript files, CSS, images, and fonts.
 
 ## Offline error snackbar
-The `useOfflineSnackbar` hook provides a convenient way to handle error messages that adapt to the user's online status. It makes use of the existing `useOnlineStatus` hook to determine the user's connection status and uses the snackbar component from the [@eyeseetea/d2-ui-components](https://github.com/EyeSeeTea/d2-ui-components) library to display error messages. When the user is offline, a custom `OfflineMessage` component is displayed instead of the regular error message.
+The `useOfflineSnackbar` hook provides a convenient way to handle error messages that adapt to the user's online status. 
+
+We can find the implemenation of the hook [here](https://github.com/EyeSeeTea/amr-surveys/blob/development/src/webapp/hooks/useOfflineSnackbar.tsx). It makes use of the existing `useOnlineStatus` hook to determine the user's connection status and uses the snackbar component from the [@eyeseetea/d2-ui-components](https://github.com/EyeSeeTea/d2-ui-components) library to display error messages. When the user is offline, a custom `OfflineMessage` component is displayed instead of the regular error message.
+![Offline error snackbar](./images/offlineErrorSnackbar.png)
 
 
 ## Next steps
